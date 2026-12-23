@@ -86,4 +86,4 @@ Additional Sui blockchain API tests were performed using Postman.
 | Sui Epoch Testing | 4 | 0 |
 | **Total** | **32** | **0** |
 
-All listed tests passed successfully.
+All listed tests passed successfully
