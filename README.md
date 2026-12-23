@@ -68,3 +68,22 @@ All documented test cases passed successfully.
 ## Author
 
 Web3 QA & Blockchain Research Portfolio
+
+## Additional API Testing Coverage
+
+Additional Sui blockchain API tests were performed using Postman.
+
+### Test Results
+
+| Test Scenario | Passed | Failed |
+|---|---:|---:|
+| Sui Gas Price Testing | 3 | 0 |
+| Sui Wallet Balance Testing | 6 | 0 |
+| Sui Wallet Transaction Testing | 4 | 0 |
+| Sui Transaction Details Testing | 8 | 0 |
+| Transaction History Testing | 4 | 0 |
+| Sui Wallet Address Testing | 3 | 0 |
+| Sui Epoch Testing | 4 | 0 |
+| **Total** | **32** | **0** |
+
+All listed tests passed successfully.
