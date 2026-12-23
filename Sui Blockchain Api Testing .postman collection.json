@@ -1,0 +1,374 @@
+{
+  "info": {
+    "_postman_id": "113cb643-8d2c-413c-97f7-fc70be2b1a04",
+    "name": "SUI Blockchain API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60787732",
+    "_collection_link": "https://go.postman.co/collection/60787732-113cb643-8d2c-413c-97f7-fc70be2b1a04?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "SUI Gas Price Testing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Epoch data exists\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.data.epoch).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Reference gas price is valid\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.data.epoch.referenceGasPrice).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"query\": \"query { epoch { referenceGasPrice } }\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://graphql.mainnet.sui.io/graphql",
+          "protocol": "https",
+          "host": [
+            "graphql",
+            "mainnet",
+            "sui",
+            "io"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SUI Wallet Balance Testing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"Wallet address exists\", function () {",
+              "    pm.expect(json.data.address).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Wallet balance exists\", function () {",
+              "    pm.expect(json.data.address.balance.totalBalance).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Wallet balance is numeric\", function () {",
+              "    pm.expect(Number(json.data.address.balance.totalBalance)).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Wallet balance is not negative\", function () {",
+              "    pm.expect(Number(json.data.address.balance.totalBalance)).to.be.at.least(0);",
+              "});",
+              "",
+              "pm.test(\"Wallet address has valid SUI format\", function () {",
+              "    const address = \"0x443cf42b0da43c230bff7a64e69ce25d24d65f49e7c9db6adecc0bd176dba79a\";",
+              "    pm.expect(address).to.match(/^0x[a-fA-F0-9]{64}$/);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"query\": \"query { address(address: \\\"0x443cf42b0da43c230bff7a64e69ce25d24d65f49e7c9db6adecc0bd176dba79a\\\") { balance(coinType: \\\"0x2::sui::SUI\\\") { totalBalance } } }\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://graphql.mainnet.sui.io/graphql",
+          "protocol": "https",
+          "host": [
+            "graphql",
+            "mainnet",
+            "sui",
+            "io"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SUI Wallet Transactions Testing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Wallet address exists\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.data.address).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Transactions data exists\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.data.address.transactions).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Transaction list is returned\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.data.address.transactions.nodes).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"query\": \"query { address(address: \\\"0x443cf42b0da43c230bff7a64e69ce25d24d65f49e7c9db6adecc0bd176dba79a\\\") { transactions(first: 5) { nodes { digest } } } }\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://graphql.mainnet.sui.io/graphql",
+          "protocol": "https",
+          "host": [
+            "graphql",
+            "mainnet",
+            "sui",
+            "io"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SUI Transaction Details Testing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const json = pm.response.json();",
+              "const tx = json.data.transaction;",
+              "",
+              "pm.test(\"Transaction data exists\", function () {",
+              "    pm.expect(tx).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Transaction digest exists\", function () {",
+              "    pm.expect(tx.digest).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Transaction status is SUCCESS\", function () {",
+              "    pm.expect(tx.effects.status).to.equal(\"SUCCESS\");",
+              "});",
+              "",
+              "pm.test(\"Sender address exists\", function () {",
+              "    pm.expect(tx.sender.address).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Gas computation cost is valid\", function () {",
+              "    pm.expect(Number(tx.effects.gasEffects.gasSummary.computationCost)).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"Gas storage cost is valid\", function () {",
+              "    pm.expect(Number(tx.effects.gasEffects.gasSummary.storageCost)).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"Gas storage rebate is valid\", function () {",
+              "    pm.expect(Number(tx.effects.gasEffects.gasSummary.storageRebate)).to.be.at.least(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"query\": \"query { transaction(digest: \\\"81CZFZxTJwbiQgfgn3C18ykEht7dUnoqbqXvprpNdrKG\\\") { digest sender { address } effects { status gasEffects { gasSummary { computationCost storageCost storageRebate } } } } }\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://graphql.mainnet.sui.io/graphql",
+          "protocol": "https",
+          "host": [
+            "graphql",
+            "mainnet",
+            "sui",
+            "io"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transaction History testing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Epoch ID exists\", function () {",
+              "    pm.expect(response.data.epoch.epochId).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Epoch ID is a number\", function () {",
+              "    pm.expect(Number(response.data.epoch.epochId)).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Reference gas price is valid\", function () {",
+              "    pm.expect(Number(response.data.epoch.referenceGasPrice)).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"query\": \"{ epoch { epochId referenceGasPrice } }\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://graphql.mainnet.sui.io/graphql",
+          "protocol": "https",
+          "host": [
+            "graphql",
+            "mainnet",
+            "sui",
+            "io"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sui Wallet addres test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Wallet address exists\", function () {",
+              "    pm.expect(response.data.address.address).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Wallet address is correct\", function () {",
+              "    pm.expect(response.data.address.address).to.eql(",
+              "        \"0xa7db12cec493313c1578c1e2b384133ba07e4227fa2f58312b90d7d08e5877b1\"",
+              "    );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"query\": \"{ address(address: \\\"0xa7db12cec493313c1578c1e2b384133ba07e4227fa2f58312b90d7d08e5877b1\\\") { address } }\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://graphql.mainnet.sui.io/graphql",
+          "protocol": "https",
+          "host": [
+            "graphql",
+            "mainnet",
+            "sui",
+            "io"
+          ],
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
