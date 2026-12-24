@@ -1,10 +1,10 @@
 # SUI Blockchain API Testing
 
-## Overview
+## Project Overview
 
-This repository contains practical API testing projects for the SUI Mainnet blockchain using Postman and GraphQL.
+This project focuses on testing the SUI blockchain API using Postman and GraphQL.
 
-The project focuses on validating blockchain data, wallet information, gas prices, and transaction details through API requests.
+The goal is to verify API responses, validate blockchain data, and check the reliability of key SUI network endpoints.
 
 ## Tools & Technologies
 
@@ -14,76 +14,52 @@ The project focuses on validating blockchain data, wallet information, gas price
 - JavaScript
 - GitHub
 
-## Testing Projects
+## API Endpoint
 
-### 1. SUI Gas Price Testing
+`https://graphql.mainnet.sui.io/graphql`
 
-- HTTP response validation
-- Epoch existence validation
-- Reference gas price validation
+## Testing Coverage
 
-### 2. SUI Wallet Balance Testing
+The project includes testing of the following areas:
 
-- Wallet address validation
-- Balance existence validation
-- Numeric balance validation
-- Non-negative balance validation
-- SUI address format validation
-
-**Test Results:** 6 Passed
-
-### 3. SUI Transaction Details Testing
-
-- Transaction data validation
-- Transaction digest validation
-- Transaction status validation
-- Sender address validation
-- Gas computation cost validation
-- Gas storage cost validation
-- Gas storage rebate validation
-
-**Test Results:** 8 Passed
-
-## Repository Structure
-
-- Transaction Details API Request.md
-- Transaction Details Test Cases.md
-- Transaction Details Test Results.md
-
-## Testing Summary
-
-| Testing Area | Passed Tests |
+| Test Module | Passed Tests |
 |---|---:|
-| SUI Gas Price | 3 |
-| SUI Wallet Balance | 6 |
-| SUI Transaction Details | 8 |
-| **Total** | **17** |
+| SUI Gas Price Testing | 3 |
+| SUI Wallet Balance Testing | 6 |
+| SUI Wallet Transaction Testing | 4 |
+| SUI Transaction Details Testing | 8 |
+| Transaction History Testing | 4 |
+| SUI Wallet Address Testing | 3 |
+| SUI Epoch Testing | 4 |
+| **Total** | **32** |
+
+## Test Results
+
+- Total tests: 32
+- Passed: 32
+- Failed: 0
+- Success rate: 100%
+
+## Key Testing Activities
+
+- Verified API response status codes.
+- Checked SUI gas price data.
+- Validated wallet addresses and balances.
+- Tested transaction information and transaction history.
+- Checked transaction execution status.
+- Verified epoch information.
+- Used JavaScript assertions in Postman to automate validation.
+
+## Repository Contents
+
+- Postman collection with API requests and tests.
+- API request documentation.
+- Test cases.
+- Test results.
+- README documentation.
 
 ## Conclusion
 
-This project demonstrates practical experience in blockchain API testing, GraphQL queries, Postman test automation, and JavaScript-based response validation.
+The project demonstrates practical experience in blockchain API testing, Postman automation, GraphQL queries, and validation of SUI Mainnet data.
 
-All documented test cases passed successfully.
-
-## Author
-
-Web3 QA & Blockchain Research Portfolio
-
-## Additional API Testing Coverage
-
-Additional Sui blockchain API tests were performed using Postman.
-
-### Test Results
-
-| Test Scenario | Passed | Failed |
-|---|---:|---:|
-| Sui Gas Price Testing | 3 | 0 |
-| Sui Wallet Balance Testing | 6 | 0 |
-| Sui Wallet Transaction Testing | 4 | 0 |
-| Sui Transaction Details Testing | 8 | 0 |
-| Transaction History Testing | 4 | 0 |
-| Sui Wallet Address Testing | 3 | 0 |
-| Sui Epoch Testing | 4 | 0 |
-| **Total** | **32** | **0** |
-
-All listed tests passed successfully
+**Project Status:** Completed testing — 32 passed, 0 failed.
