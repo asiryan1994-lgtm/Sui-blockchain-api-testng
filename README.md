@@ -20,23 +20,22 @@ The goal is to verify API responses, validate blockchain data, and check the rel
 
 ## Testing Coverage
 
-The project includes testing of the following areas:
+The project includes testing of the following six areas:
 
 | Test Module | Passed Tests |
 |---|---:|
 | SUI Gas Price Testing | 3 |
 | SUI Wallet Balance Testing | 6 |
-| SUI Wallet Transaction Testing | 4 |
+| SUI Wallet Transactions Testing | 4 |
 | SUI Transaction Details Testing | 8 |
-| Transaction History Testing | 4 |
-| SUI Wallet Address Testing | 3 |
 | SUI Epoch Testing | 4 |
-| **Total** | **32** |
+| SUI Wallet Address Testing | 3 |
+| **Total** | **28** |
 
 ## Test Results
 
-- Total tests: 32
-- Passed: 32
+- Total tests: 28
+- Passed: 28
 - Failed: 0
 - Success rate: 100%
 
@@ -45,9 +44,10 @@ The project includes testing of the following areas:
 - Verified API response status codes.
 - Checked SUI gas price data.
 - Validated wallet addresses and balances.
-- Tested transaction information and transaction history.
-- Checked transaction execution status.
-- Verified epoch information.
+- Tested wallet transaction data.
+- Validated transaction details and execution status.
+- Checked transaction gas costs.
+- Verified SUI epoch information.
 - Used JavaScript assertions in Postman to automate validation.
 
 ## Repository Contents
@@ -60,6 +60,6 @@ The project includes testing of the following areas:
 
 ## Conclusion
 
-The project demonstrates practical experience in blockchain API testing, Postman automation, GraphQL queries, and validation of SUI Mainnet data.
+This project demonstrates practical experience in blockchain API testing, Postman automation, GraphQL queries, and validation of SUI Mainnet data.
 
-**Project Status:** Completed testing — 32 passed, 0 failed.
+**Project Status:** Completed testing — 28 passed, 0 failed.
