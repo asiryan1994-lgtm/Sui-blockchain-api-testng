@@ -92,6 +92,7 @@
               "    pm.expect(balance).to.be.at.least(0);",
               "});",
               "",
+              "",
               "pm.test(\"Wallet address has valid SUI format\", function () {",
               "    const address = \"0x443cf42b0da43c230bff7a64e69ce25d24d65f49e7c9db6adecc0bd176dba79a\";",
               "    pm.expect(address).to.match(/^0x[a-fA-F0-9]{64}$/);",
